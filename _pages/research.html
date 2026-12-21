@@ -2,7 +2,7 @@
 layout: page
 title: "Research"
 eyebrow: "Publications"
-intro: "Journal articles and preprints on vehicle routing, location-routing and logistics optimization."
+intro: "Journal articles, preprints and the network of co-authors behind them."
 permalink: /research/
 plain: true
 wide: true
@@ -25,6 +25,12 @@ wide: true
       {% include publication.html pub=pub %}
     {% endfor %}
   </div>
+</section>
+
+<section class="pub-group" id="collaborations" aria-labelledby="collab-h">
+  <h2 class="pub-group__title" id="collab-h">Collaborations <span class="pub-group__count">{{ site.data.collaborations.countries | size }} countries</span></h2>
+  <p class="muted">Where my co-authors work. Select a country to see the institutions, people and papers. Affiliations are those printed in the papers.</p>
+  {% include collab-map.html %}
 </section>
 
 <p class="muted" style="margin-top: 3rem;">The full list, with talks, is in my <a href="{{ '/curriculumvitae/' | relative_url }}">CV</a>, and on <a href="https://scholar.google.com/citations?hl=en&amp;user=yw4L-DQAAAAJ">Google Scholar</a>.</p>

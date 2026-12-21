@@ -1,4 +1,4 @@
-# Countries where I have co-authors. Used by the map on the home page and on /collaborations/.
+# Countries where I have co-authors. Used by the map on the Research page and the home page.
 #
 # To add a country, copy a block under `countries`. `iso3` is the 3-letter country code
 # (CHL, ITA, ...); lat/lng place the pin (use the main city). Each institution lists its

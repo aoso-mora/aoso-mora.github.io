@@ -1,11 +1,19 @@
 ---
-layout: page
-title: "Research Collaborations"
-eyebrow: "Network"
-intro: "Where my co-authors work. Select a country to see the institutions, people and papers."
+layout: none
 permalink: /collaborations/
-plain: true
-wide: true
+sitemap: false
 ---
-{% include collab-map.html %}
-<p class="muted" style="margin-top: 2rem;">Affiliations are those printed in the papers. Publications are listed on the <a href="{{ '/research/' | relative_url }}">Research</a> page.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moved to Research</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ '/research/' | absolute_url }}#collaborations">
+  <meta http-equiv="refresh" content="0; url={{ '/research/' | relative_url }}#collaborations">
+  <script>location.replace("{{ '/research/' | relative_url }}#collaborations");</script>
+</head>
+<body>
+  <p>The collaboration map now lives on the <a href="{{ '/research/' | relative_url }}#collaborations">Research page</a>.</p>
+</body>
+</html>
