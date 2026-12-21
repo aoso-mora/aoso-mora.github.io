@@ -14,16 +14,19 @@ hero:
   title: "Algorithms and models for <em>routing, location and logistics</em>"
   lede: "I develop exact and heuristic algorithms for vehicle routing, facility location and stochastic optimization problems."
 
-# The four numbers under the hero. They are derived from the CV; edit freely.
+# The four numbers under the hero. Citation figures come from Google Scholar and
+# change over time: update them (and scholar_updated) by hand now and then.
 stats:
   - value: 7
     label: "Journal articles"
-  - value: 14
-    label: "Co-authors"
-  - value: 5
-    label: "Countries worked in"
-  - value: 10
-    label: "Years in research"
+  - value: 102
+    label: "Citations"
+  - value: 4
+    label: "h-index"
+  - value: 4
+    label: "i10-index"
+scholar_updated: "December 2026"
+scholar_url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ"
 
 interests:
   - title: "Vehicle routing"
