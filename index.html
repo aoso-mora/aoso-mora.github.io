@@ -18,13 +18,19 @@ permalink: /
       </div>
     </div>
 
-    <div class="hero__visual reveal">
-<figure class="portrait">
-  <img src="{{ '/assets/images/alan-portrait.jpg' | relative_url }}"
-       alt="Portrait of {{ s.name }}"
-       style="width: 250px; height: auto;">
-</figure>
-    </div>
+    <div class="hero__visual reveal"
+     style="background: none; border: none; box-shadow: none; padding: 0;">
+
+  <figure class="portrait"
+          style="margin: 0; padding: 0; background: none; border: none; box-shadow: none;">
+
+    <img src="{{ '/assets/images/alan-portrait.jpg' | relative_url }}"
+         alt="Portrait of {{ s.name }}"
+         style="width: 250px; height: auto; display: block;
+                border: none; border-radius: 0; box-shadow: none;">
+  </figure>
+
+</div>
   </div>
 </section>
 
