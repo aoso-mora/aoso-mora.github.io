@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307122a'/%3E%3Cpath d='M8 23 L16 14 L24 9' stroke='%23ffffff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%23f2b84b'/%3E%3Ccircle cx='16' cy='14' r='2.4' fill='%237ea2ff'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%237ea2ff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   {% feed_meta %}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"{{ site.data.site.name }}","jobTitle":"{{ site.data.site.role }}","email":"mailto:{{ site.data.site.email }}","url":"{{ site.url }}","affiliation":{"@type":"Organization","name":"RPTU Kaiserslautern-Landau"},"sameAs":[{% for l in site.data.site.links %}"{{ l.url }}"{% unless forloop.last %},{% endunless %}{% endfor %}]}
@@ -39,6 +39,6 @@
     {{ content }}
   </main>
   {% include footer.html %}
-  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 </body>
 </html>
