@@ -19,17 +19,28 @@ permalink: /
     </div>
 
     <div class="hero__visual reveal"
-     style="background: none; border: none; box-shadow: none; padding: 0;">
+     style="background: none; border: none; box-shadow: none;
+            padding: 0; overflow: visible;">
 
   <figure class="portrait"
-          style="margin: 0; padding: 0; background: none; border: none; box-shadow: none;">
+          style="margin: 0; padding: 0; background: none;
+                 border: none; box-shadow: none;
+                 width: auto; height: auto; overflow: visible;">
 
     <img src="{{ '/assets/images/alan-portrait.jpg' | relative_url }}"
          alt="Portrait of {{ s.name }}"
-         style="width: 250px; height: auto; display: block;
-                border: none; border-radius: 0; box-shadow: none;">
-  </figure>
+         style="width: 250px !important;
+                max-width: 100%;
+                height: auto !important;
+                aspect-ratio: auto !important;
+                object-fit: contain !important;
+                object-position: center;
+                display: block;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;">
 
+  </figure>
 </div>
   </div>
 </section>
