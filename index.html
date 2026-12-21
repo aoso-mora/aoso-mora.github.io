@@ -6,10 +6,11 @@ permalink: /
 
 <!-- Hero -->
 <section class="hero">
+  <img class="hero__photo" src="{{ s.hero.image | relative_url }}" alt="" fetchpriority="high">
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="eyebrow reveal">{{ s.hero.eyebrow }}</p>
+      <p class="eyebrow eyebrow--light reveal">{{ s.hero.eyebrow }}</p>
       <h1 class="hero__title reveal">{{ s.hero.title }}</h1>
       <p class="hero__lede reveal">{{ s.hero.lede }}</p>
       <div class="hero__cta reveal">
@@ -18,7 +19,7 @@ permalink: /
       </div>
     </div>
 
-  <div class="hero__visual reveal">
+    <div class="hero__visual reveal">
       <figure class="portrait">
         <img src="{{ '/assets/images/alan-portrait.jpg' | relative_url }}" alt="Portrait of {{ s.name }}" width="800" height="1000" fetchpriority="high">
       </figure>

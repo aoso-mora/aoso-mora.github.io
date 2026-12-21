@@ -9,6 +9,8 @@ email: "alan.osoriomora@rptu.de"
 description: "Alan Osorio-Mora is a postdoctoral researcher in Operations Research at RPTU Kaiserslautern-Landau, working on vehicle routing, location problems, stochastic programming and exact and metaheuristic algorithms."
 
 hero:
+  # Background photo of the top banner (put a file in assets/images/ and change the path)
+  image: "/assets/images/header1.jpeg"
   eyebrow: "Postdoctoral researcher · RPTU Kaiserslautern-Landau"
   # Wrap the part you want highlighted in <em>...</em>
   title: "Ph.D in <em>Operations Research</em>"
