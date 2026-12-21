@@ -11,8 +11,8 @@ description: "Alan Osorio-Mora is a postdoctoral researcher in Operations Resear
 hero:
   eyebrow: "Postdoctoral researcher · RPTU Kaiserslautern-Landau"
   # Wrap the part you want highlighted in <em>...</em>
-  title: "Algorithms and models for <em>routing, location and logistics</em>"
-  lede: "I develop exact and heuristic algorithms for vehicle routing, facility location and stochastic optimization problems."
+  title: "Ph.D in <em>Operations Research</em>"
+  lede: "I develop exact and heuristic algorithms for combinatorial optimization problems in logistics: vehicle routing, facility location, stochastic optimization and others."
 
 # The four numbers under the hero. Citation figures come from Google Scholar and
 # change over time: update them (and scholar_updated) by hand now and then.
@@ -36,11 +36,11 @@ interests:
   - title: "Facility location"
     text: "Hub and facility location models for freight transport and logistics networks."
   - title: "Stochastic programming"
-    text: "Risk-averse decisions when travel times and other inputs are uncertain."
+    text: "Risk-averse decisions when input data is uncertain."
   - title: "Exact methods"
-    text: "Mathematical models and exact algorithms for rich routing problems."
+    text: "Mathematical models and exact algorithms like Benders decomposition and branch-price-and-cut."
   - title: "Metaheuristics"
-    text: "Iterated local search and hybrid methods that scale to large instances."
+    text: "Local search based heuristics and hybrid methods that scale to large instances."
 
 banner:
   image: "/assets/images/header1.jpeg"
