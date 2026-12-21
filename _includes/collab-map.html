@@ -1,0 +1,45 @@
+{% assign cc = site.data.collaborations %}
+{% assign papers = cc.papers %}
+<style>
+{% for c in cc.countries %}#cmap-svg #c-{{ c.iso3 }}{% unless forloop.last %}, {% endunless %}{% endfor %} { fill: var(--accent-fill); stroke: var(--accent); stroke-width: 0.7; cursor: pointer; }
+</style>
+<div class="cmap" id="cmap">
+  <div class="cmap__stage">
+    <div class="cmap__toolbar" role="group" aria-label="Map view" hidden>
+      <button type="button" class="cmap__view is-active" data-view="0 0 821 359">World</button>
+      <button type="button" class="cmap__view" data-view="380 46 95 71">Europe</button>
+      <button type="button" class="cmap__view" data-view="221 170 125 186">South America</button>
+    </div>
+    {% include world-map.svg %}
+    <p class="cmap__total" id="cmap-total">{{ cc.countries | size }} countries with co-authors</p>
+  </div>
+
+  <div class="cmap__side">
+    <ul class="cmap__chips" aria-label="Countries">
+      {% for c in cc.countries %}
+      <li><button type="button" class="cmap__chip" data-iso="{{ c.iso3 }}">{{ c.name }}</button></li>
+      {% endfor %}
+    </ul>
+    <div class="cmap__panel" aria-live="polite">
+      {% for c in cc.countries %}
+      <section class="cmap__country" id="cc-{{ c.iso3 }}" data-iso="{{ c.iso3 }}" data-name="{{ c.name }}" data-lat="{{ c.lat }}" data-lng="{{ c.lng }}">
+        <h3 class="cmap__name">{{ c.name }}</h3>
+        <p class="cmap__summary muted"></p>
+        {% for inst in c.institutions %}
+        <div class="cmap__inst">
+          <h4>{{ inst.name }} <span class="muted">· {{ inst.city }}</span></h4>
+          <ul class="cmap__people">
+            {% for person in inst.people %}<li class="person">{{ person }}</li>{% endfor %}
+          </ul>
+          <ul class="cmap__papers">
+            {% for key in inst.papers %}
+            <li><a href="{{ papers[key].url }}" target="_blank" rel="noopener noreferrer">{{ papers[key].title }}</a> <span class="muted">({{ papers[key].label }})</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</div>

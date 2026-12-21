@@ -103,6 +103,85 @@
     }
   }
 
+  /* ---- Collaboration map ---- */
+  var cmap = document.getElementById("cmap");
+  if (cmap) {
+    var svg = document.getElementById("cmap-svg");
+    var pinLayer = document.getElementById("cmap-pins");
+    var sections = [].slice.call(cmap.querySelectorAll(".cmap__country"));
+    var chips = [].slice.call(cmap.querySelectorAll(".cmap__chip"));
+    var NS = "http://www.w3.org/2000/svg";
+    var S = parseFloat(svg.getAttribute("data-s")), OX = parseFloat(svg.getAttribute("data-ox")), OY = parseFloat(svg.getAttribute("data-oy"));
+    var baseW = parseFloat(svg.getAttribute("data-w"));
+
+    function project(lng, lat) { /* Natural Earth projection, same as the generated map */
+      var l = lng * Math.PI / 180, p = lat * Math.PI / 180, p2 = p * p, p4 = p2 * p2;
+      var x = l * (0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4)));
+      var y = p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4)));
+      return [OX + x * S, OY - y * S];
+    }
+
+    var pins = {};
+    sections.forEach(function (sec) {
+      var iso = sec.getAttribute("data-iso");
+      var xy = project(parseFloat(sec.getAttribute("data-lng")), parseFloat(sec.getAttribute("data-lat")));
+      var pin = document.createElementNS(NS, "circle");
+      pin.setAttribute("cx", xy[0].toFixed(1)); pin.setAttribute("cy", xy[1].toFixed(1));
+      pin.setAttribute("data-iso", iso);
+      var tt = document.createElementNS(NS, "title"); tt.textContent = sec.getAttribute("data-name");
+      pin.appendChild(tt);
+      pinLayer.appendChild(pin);
+      pins[iso] = pin;
+      var path = document.getElementById("c-" + iso);
+      if (path) path.addEventListener("click", function () { select(iso); });
+      pin.addEventListener("click", function () { select(iso); });
+      /* summary line: institutions + co-authors */
+      var people = sec.querySelectorAll(".person").length, insts = sec.querySelectorAll(".cmap__inst").length;
+      sec.querySelector(".cmap__summary").textContent = people + (people === 1 ? " co-author" : " co-authors") + " · " + insts + (insts === 1 ? " institution" : " institutions");
+    });
+
+    function select(iso) {
+      sections.forEach(function (s) { s.classList.toggle("is-active", s.getAttribute("data-iso") === iso); });
+      chips.forEach(function (c) { var on = c.getAttribute("data-iso") === iso; c.classList.toggle("is-active", on); c.setAttribute("aria-pressed", on ? "true" : "false"); });
+      Object.keys(pins).forEach(function (k) {
+        pins[k].classList.toggle("is-selected", k === iso);
+        var p = document.getElementById("c-" + k); if (p) p.classList.toggle("is-selected", k === iso);
+      });
+    }
+    chips.forEach(function (c) { c.addEventListener("click", function () { select(c.getAttribute("data-iso")); }); });
+
+    /* totals */
+    var names = {}; cmap.querySelectorAll(".person").forEach(function (p) { names[p.textContent] = 1; });
+    var total = document.getElementById("cmap-total");
+    if (total) total.textContent = sections.length + " countries · " + Object.keys(names).length + " co-authors · " + cmap.querySelectorAll(".cmap__inst").length + " institutions";
+
+    /* zoom presets */
+    var cur = [0, 0, baseW, parseFloat(svg.getAttribute("data-h"))];
+    function setView(v) {
+      svg.setAttribute("viewBox", v.join(" "));
+      var r = (4.2 * v[2] / baseW).toFixed(2);
+      Object.keys(pins).forEach(function (k) { pins[k].setAttribute("r", r); pins[k].style.strokeWidth = (1.4 * v[2] / baseW).toFixed(2); });
+    }
+    setView(cur);
+    var toolbar = cmap.querySelector(".cmap__toolbar"); if (toolbar) toolbar.hidden = false;
+    [].forEach.call(cmap.querySelectorAll(".cmap__view"), function (b) {
+      b.addEventListener("click", function () {
+        [].forEach.call(cmap.querySelectorAll(".cmap__view"), function (x) { x.classList.toggle("is-active", x === b); });
+        var to = b.getAttribute("data-view").split(" ").map(parseFloat), from = cur.slice(), t0 = null;
+        if (reduceMotion) { cur = to; setView(cur); return; }
+        function tick(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min((ts - t0) / 500, 1), e = 1 - Math.pow(1 - p, 3);
+          cur = from.map(function (f, i) { return f + (to[i] - f) * e; });
+          setView(cur);
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    });
+    select(sections[0].getAttribute("data-iso"));
+  }
+
   /* ---- Gallery lightbox ---- */
   var box = document.getElementById("lightbox");
   if (box && typeof box.showModal === "function") {

@@ -1,0 +1,113 @@
+# Countries where I have co-authors. Used by the map on the home page and on /collaborations/.
+#
+# To add a country, copy a block under `countries`. `iso3` is the 3-letter country code
+# (CHL, ITA, ...); lat/lng place the pin (use the main city). Each institution lists its
+# co-authors and the keys of the papers you wrote together (keys are defined under `papers`).
+# Affiliations are the ones printed in the papers / listed in the CV.
+
+papers:
+  ieee2021:
+    label: "IEEE Access 2021"
+    title: "The multi-depot cumulative vehicle routing problem with mandatory visit times and minimum delayed latency"
+    url: "https://ieeexplore.ieee.org/abstract/document/9350647"
+  jat2020:
+    label: "J. Adv. Transp. 2020"
+    title: "Multimodal capacitated hub location problems with multi-commodities: An application in freight transport"
+    url: "https://onlinelibrary.wiley.com/doi/full/10.1155/2020/2431763"
+  itor2023:
+    label: "ITOR 2023"
+    title: "Effective metaheuristics for the latency location routing problem"
+    url: "https://onlinelibrary.wiley.com/doi/full/10.1111/itor.13294"
+  cor2023:
+    label: "C&OR 2023"
+    title: "An iterated local search algorithm for latency vehicle routing problems with multiple depots"
+    url: "https://www.sciencedirect.com/science/article/pii/S0305054823001570"
+  ejor2025:
+    label: "EJOR 2025"
+    title: "A risk-averse latency location-routing problem with stochastic travel times"
+    url: "https://www.sciencedirect.com/science/article/pii/S0377221724008440?via%3Dihub"
+  tre2026:
+    label: "TRE 2026"
+    title: "The latency location-or-routing problem"
+    url: "https://www.sciencedirect.com/science/article/pii/S1366554526006186?via%3Dihub"
+  net2026:
+    label: "Networks 2026"
+    title: "Exact methods for the cumulative capacitated vehicle routing problem with time windows"
+    url: "https://onlinelibrary.wiley.com/doi/10.1002/net.70065"
+  pre2025:
+    label: "Preprint 2025"
+    title: "The Cumulative Location Routing Problem: Algorithms and Models"
+    url: "https://wiwi.rptu.de/fileadmin/logistik.wiwi.uni-kl.de/publikationen/Artikel/L-2025_01.R1.pdf"
+
+countries:
+  - name: "Chile"
+    iso3: CHL
+    lat: -33.45
+    lng: -70.65
+    institutions:
+      - name: "Universidad del Bío-Bío"
+        city: "Concepción"
+        people: ["Mauricio Soto-Bustos", "Rodrigo Linfati", "Francisco Núñez-Cerda"]
+        papers: [ieee2021, jat2020]
+      - name: "Universidad Andrés Bello"
+        city: "Santiago"
+        people: ["Gustavo Gatica", "Carlos Rey"]
+        papers: [ieee2021, jat2020, itor2023]
+      - name: "Universidad de Santiago de Chile"
+        city: "Santiago"
+        people: ["Pedro Palominos"]
+        papers: [ieee2021]
+      - name: "Universidad de Talca"
+        city: "Curicó"
+        people: ["Eduardo Álvarez-Miranda"]
+        papers: [tre2026]
+
+  - name: "Italy"
+    iso3: ITA
+    lat: 44.49
+    lng: 11.34
+    institutions:
+      - name: "University of Bologna"
+        city: "Bologna"
+        people: ["Paolo Toth", "Daniele Vigo"]
+        papers: [itor2023, cor2023, ejor2025]
+
+  - name: "Germany"
+    iso3: DEU
+    lat: 49.44
+    lng: 7.77
+    institutions:
+      - name: "RPTU Kaiserslautern-Landau"
+        city: "Kaiserslautern"
+        people: ["Timo Gschwind"]
+        papers: [net2026, pre2025]
+
+  - name: "United Kingdom"
+    iso3: GBR
+    lat: 53.38
+    lng: -1.47
+    institutions:
+      - name: "University of Sheffield"
+        city: "Sheffield"
+        people: ["Francisco Saldanha-da-Gama"]
+        papers: [ejor2025, tre2026]
+
+  - name: "Netherlands"
+    iso3: NLD
+    lat: 52.22
+    lng: 6.89
+    institutions:
+      - name: "University of Twente"
+        city: "Enschede"
+        people: ["Giovanni Campuzano", "Eduardo Lalla-Ruiz"]
+        papers: [pre2025]
+
+  - name: "Colombia"
+    iso3: COL
+    lat: 3.45
+    lng: -76.53
+    institutions:
+      - name: "Universidad del Valle"
+        city: "Cali"
+        people: ["John Willmer Escobar"]
+        papers: [cor2023]
